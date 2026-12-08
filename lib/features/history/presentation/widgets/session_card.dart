@@ -18,6 +18,7 @@ class SessionCard extends StatelessWidget {
     this.onDelete,
     this.onEdit,
     this.onShare,
+    this.onAddToToday,
     this.glowAnimation,
     this.numberFormat = NumberFormatPreference.automatic,
   });
@@ -27,6 +28,7 @@ class SessionCard extends StatelessWidget {
   final VoidCallback? onDelete;
   final VoidCallback? onEdit;
   final VoidCallback? onShare;
+  final VoidCallback? onAddToToday;
   final Animation<double>? glowAnimation;
   final NumberFormatPreference numberFormat;
 
@@ -177,7 +179,10 @@ class SessionCard extends StatelessWidget {
   }
 
   Widget _buildMenu(BuildContext context) {
-    if (onDelete == null && onEdit == null && onShare == null) {
+    if (onDelete == null &&
+        onEdit == null &&
+        onShare == null &&
+        onAddToToday == null) {
       return const Icon(Icons.chevron_right, size: 20);
     }
     final tokens = ShopTrackThemeTokens.of(context);
@@ -187,11 +192,23 @@ class SessionCard extends StatelessWidget {
       popUpAnimationStyle: ShopTrackMotion.menuStyle(context),
       tooltip: shopTr(context, 'Date options'),
       onSelected: (value) {
+        if (value == 'addToday') onAddToToday?.call();
         if (value == 'share') onShare?.call();
         if (value == 'edit') onEdit?.call();
         if (value == 'delete') onDelete?.call();
       },
       itemBuilder: (context) => [
+        if (onAddToToday != null)
+          PopupMenuItem(
+            value: 'addToday',
+            child: Row(
+              children: [
+                Icon(Icons.playlist_add, color: palette.secondary),
+                const SizedBox(width: 8),
+                const Flexible(child: ShopText('Add to Today')),
+              ],
+            ),
+          ),
         if (onShare != null)
           PopupMenuItem(
             value: 'share',

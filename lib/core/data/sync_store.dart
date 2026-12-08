@@ -157,6 +157,32 @@ class SyncStore extends ChangeNotifier {
     });
   }
 
+  /// Validate and transform the latest date inside the serialized write. This
+  /// prevents a copy/Undo check from racing a queued local edit or cloud update.
+  Future<ShoppingSession> mutateSession(
+    DateTime date,
+    ShoppingSession Function(ShoppingSession? current) change,
+  ) => _edit((next) {
+    _checkEditable();
+    final day = sessionDay(date);
+    final all = next['sessions'] as Map;
+    final current = all[day] as Json?;
+    final result = change(
+      current == null ? null : ShoppingSession.fromJson(current),
+    );
+    if (sessionDay(result.date) != day) {
+      throw StateError('A date action cannot change its date.');
+    }
+    final value = result.toJson();
+    if (utf8.encode(jsonEncode({'base': current, 'value': value})).length >
+        700 * 1024) {
+      throw StateError('This shopping date is too large to save safely.');
+    }
+    all[day] = value;
+    _enqueue(next, day, current, value);
+    return result;
+  });
+
   Future<void> saveBatch(List<Json> edits) {
     _checkEditable();
     return _edit((next) {

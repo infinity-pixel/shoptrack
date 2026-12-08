@@ -9,6 +9,7 @@ import '../../../../core/widgets/scroll_aware_fab.dart';
 import '../../../../models/monthly_summary.dart';
 import '../../../../models/shopping_session.dart';
 import '../../../../core/widgets/shopping_list_share_sheet.dart';
+import '../../../../core/widgets/add_to_today_sheet.dart';
 import '../../../home/presentation/pages/home_page.dart';
 import '../widgets/session_card.dart';
 
@@ -161,6 +162,14 @@ class _MonthlyHistoryPageState extends State<MonthlyHistoryPage> {
             session: session,
             onTap: () => _openSession(session.date),
             onShare: () => showShoppingListShareSheet(context, session),
+            onAddToToday: session.isToday || session.items.isEmpty
+                ? null
+                : () async {
+                    final date = await showAddToTodaySheet(context, session);
+                    if (!context.mounted || date == null) return;
+                    Navigator.pop(context, true);
+                    widget.onSessionSelected(date);
+                  },
             onEdit: () => _editSessionDate(session),
             onDelete: () => _deleteSession(session),
           );

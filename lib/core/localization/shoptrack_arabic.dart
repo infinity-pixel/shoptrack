@@ -2,6 +2,76 @@ import 'shoptrack_currency_names.dart';
 
 /// Modern Standard Arabic interface copy. User-authored names are not translated.
 const Map<String, String> shopArabicTranslations = {
+  'One item added to Today.': 'تمت إضافة منتج واحد إلى قائمة اليوم.',
+  'Add one item to Today': 'إضافة منتج واحد إلى اليوم',
+  'Selected: {items} · {lists}': 'المحدد: {items} · {lists}',
+  '{count} item': 'المنتجات: {count}',
+  '{count} items': 'المنتجات: {count}',
+  '{count} list': 'القوائم: {count}',
+  '{count} lists': 'القوائم: {count}',
+  'Add to Today': 'إضافة إلى قائمة اليوم',
+  'Review additions': 'مراجعة الإضافات',
+  'Additions undone': 'تم التراجع عن الإضافات',
+  'Items added to Today': 'تمت إضافة المنتجات إلى اليوم',
+  'Choose the lists you want to shop again.':
+      'اختر القوائم التي تريد شراء منتجاتها مرة أخرى.',
+  'Select all lists': 'تحديد جميع القوائم',
+  'Copy settings': 'خيارات النسخ',
+  'Keep previous prices': 'الاحتفاظ بالأسعار السابقة',
+  'Off: leave prices empty for your new trip.':
+      'عند إيقافه، تُترك الأسعار فارغة لجولة التسوق الجديدة.',
+  'Unpurchased items only': 'المنتجات التي لم تُشترَ فقط',
+  'Off: include purchased and pending items.':
+      'عند إيقافه، تُنسخ المنتجات المشتراة والمتبقية معًا.',
+  'Every copied item starts unchecked.':
+      'تُضاف جميع المنتجات المنسوخة على أنها لم تُشترَ بعد.',
+  'Select a list with eligible items to continue.':
+      'اختر قائمة تحتوي على منتجات قابلة للنسخ للمتابعة.',
+  'Destination: Today · {date}': 'الوجهة: اليوم · {date}',
+  'Existing items in Today: {count}. They will stay as they are.':
+      'عدد المنتجات الموجودة في قائمة اليوم: {count}. ستبقى كما هي.',
+  'Append to today’s My List.': 'تُضاف إلى نهاية «قائمتي» لهذا اليوم.',
+  'A list with this name already exists today.':
+      'توجد قائمة بهذا الاسم في اليوم بالفعل.',
+  'Destination list': 'القائمة المستهدفة',
+  'Add to existing: {list}': 'إضافة إلى القائمة الموجودة: {list}',
+  'Create a separate copy': 'إنشاء نسخة مستقلة',
+  'Create list: {list}': 'إنشاء قائمة: {list}',
+  'Preview items': 'معاينة المنتجات',
+  'Already listed today: {names}': 'موجودة في قائمة اليوم بالفعل: {names}',
+  'Copies stay separate. Existing quantities and prices will not change.':
+      'تُضاف النسخ كمنتجات مستقلة. لن تتغير الكميات والأسعار الموجودة.',
+  'Previous prices will be included.': 'ستُنسخ الأسعار السابقة أيضًا.',
+  'Copied prices will be empty.': 'ستُترك أسعار المنتجات المنسوخة فارغة.',
+  'The original shopping record stays unchanged.':
+      'يبقى سجل التسوق الأصلي دون تغيير.',
+  'Only the copied additions were removed.': 'أُزيلت الإضافات المنسوخة فقط.',
+  '{count} items added to Today.':
+      'عدد المنتجات المضافة إلى قائمة اليوم: {count}.',
+  'Items now in this shopping date: {count}':
+      'عدد المنتجات الآن في تاريخ التسوق هذا: {count}',
+  'Your original items and historical record are unchanged.':
+      'لم تتغير منتجاتك الأصلية ولا سجلاتك السابقة.',
+  'Saved on this device. Cloud upload follows your normal sync status.':
+      'تم الحفظ على هذا الجهاز. يمكنك متابعة الرفع من حالة المزامنة السحابية.',
+  'Undo is available while the copied items and lists have not changed.':
+      'يمكن التراجع ما دامت المنتجات والقوائم المنسوخة لم تتغير.',
+  'Undo these additions': 'التراجع عن هذه الإضافات',
+  '{count} items · {lists} lists selected':
+      'المنتجات المحددة: {count} · القوائم: {lists}',
+  'Add {count} items to Today': 'إضافة إلى اليوم · {count}',
+  'Back to list selection': 'العودة إلى اختيار القوائم',
+  'View Today': 'عرض قائمة اليوم',
+  'View shopping date': 'عرض تاريخ التسوق',
+  'Choose a shopping record from another date.': 'اختر سجل تسوق من تاريخ آخر.',
+  'Today’s date or lists changed. Review the updated destinations before adding.':
+      'تغير تاريخ اليوم أو قوائمه. راجع الوجهات المحدّثة قبل الإضافة.',
+  'Could not load Today. Your choices are kept. Please try again.':
+      'تعذر تحميل قائمة اليوم. تم الاحتفاظ باختياراتك. حاول مرة أخرى.',
+  'Could not add these items. Nothing was added. Your choices are kept; try again or choose fewer items.':
+      'تعذرت إضافة المنتجات. لم يُضف أي منتج. تم الاحتفاظ باختياراتك؛ حاول مرة أخرى أو اختر منتجات أقل.',
+  'Could not undo these additions. The copied items or lists may have changed, or saving failed. Your latest data is kept.':
+      'تعذر التراجع عن الإضافات. ربما تغيرت المنتجات أو القوائم المنسوخة، أو تعذر الحفظ. تم الاحتفاظ بأحدث بياناتك.',
   'Create dates and lists': 'إنشاء تواريخ وقوائم',
   'Use New Date in History to plan a shopping day.':
       'استخدم تاريخ جديد في السجل للتخطيط ليوم تسوق.',

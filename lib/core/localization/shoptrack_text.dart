@@ -216,6 +216,77 @@ String shopListName(
     : name;
 
 const Map<String, String> _bangla = {
+  'One item added to Today.': 'আজকের তালিকায় একটি পণ্য যোগ হয়েছে।',
+  'Add one item to Today': 'আজকের তালিকায় একটি পণ্য যোগ করুন',
+  'Selected: {items} · {lists}': 'বাছা হয়েছে: {items} · {lists}',
+  '{count} item': '{count}টি পণ্য',
+  '{count} items': '{count}টি পণ্য',
+  '{count} list': '{count}টি তালিকা',
+  '{count} lists': '{count}টি তালিকা',
+  'Add to Today': 'আজকের তালিকায় যোগ করুন',
+  'Review additions': 'যোগ করার আগে দেখে নিন',
+  'Additions undone': 'যোগ করা পণ্য ফিরিয়ে নেওয়া হয়েছে',
+  'Items added to Today': 'আজকের তালিকায় পণ্য যোগ হয়েছে',
+  'Choose the lists you want to shop again.':
+      'আবার কিনতে চান এমন পণ্যের তালিকাগুলো বাছুন।',
+  'Select all lists': 'সব তালিকা বাছুন',
+  'Copy settings': 'অনুলিপির বিকল্প',
+  'Keep previous prices': 'আগের দাম রাখুন',
+  'Off: leave prices empty for your new trip.':
+      'বন্ধ রাখলে নতুন কেনাকাটার জন্য দাম খালি থাকবে।',
+  'Unpurchased items only': 'শুধু কেনা বাকি পণ্য',
+  'Off: include purchased and pending items.':
+      'বন্ধ রাখলে কেনা হয়েছে ও কেনা বাকি—দুই ধরনের পণ্যই থাকবে।',
+  'Every copied item starts unchecked.':
+      'অনুলিপি করা সব পণ্য কেনা বাকি হিসেবে যোগ হবে।',
+  'Select a list with eligible items to continue.':
+      'চালিয়ে যেতে যোগ করার মতো পণ্য আছে এমন তালিকা বাছুন।',
+  'Destination: Today · {date}': 'যেখানে যোগ হবে: আজ · {date}',
+  'Existing items in Today: {count}. They will stay as they are.':
+      'আজকের তালিকায় আগের পণ্য: {count}টি। আগের পণ্য অপরিবর্তিত থাকবে।',
+  'Append to today’s My List.': 'আজকের আমার তালিকায় শেষে যোগ হবে।',
+  'A list with this name already exists today.':
+      'আজকের তালিকায় এই নামে একটি তালিকা আগে থেকেই আছে।',
+  'Destination list': 'যে তালিকায় যোগ হবে',
+  'Add to existing: {list}': 'আগের তালিকায় যোগ করুন: {list}',
+  'Create a separate copy': 'আলাদা অনুলিপি তৈরি করুন',
+  'Create list: {list}': 'নতুন তালিকা: {list}',
+  'Preview items': 'পণ্যগুলো দেখে নিন',
+  'Already listed today: {names}': 'আজকের তালিকায় আগে থেকেই আছে: {names}',
+  'Copies stay separate. Existing quantities and prices will not change.':
+      'অনুলিপি আলাদা পণ্য হিসেবে থাকবে। আগের পণ্যের পরিমাণ ও দাম বদলাবে না।',
+  'Previous prices will be included.': 'আগের দামও অনুলিপিতে থাকবে।',
+  'Copied prices will be empty.': 'অনুলিপিতে দাম খালি থাকবে।',
+  'The original shopping record stays unchanged.':
+      'মূল কেনাকাটার রেকর্ড অপরিবর্তিত থাকবে।',
+  'Only the copied additions were removed.':
+      'শুধু অনুলিপি করে যোগ করা পণ্য সরানো হয়েছে।',
+  '{count} items added to Today.': 'আজকের তালিকায় {count}টি পণ্য যোগ হয়েছে।',
+  'Items now in this shopping date: {count}':
+      'এই দিনের তালিকায় এখন মোট পণ্য: {count}টি',
+  'Your original items and historical record are unchanged.':
+      'আপনার আগের পণ্য ও ইতিহাসের রেকর্ড অপরিবর্তিত আছে।',
+  'Saved on this device. Cloud upload follows your normal sync status.':
+      'এই ডিভাইসে সংরক্ষিত হয়েছে। ক্লাউডে পাঠানোর অবস্থা ক্লাউড সিঙ্কে দেখা যাবে।',
+  'Undo is available while the copied items and lists have not changed.':
+      'অনুলিপি করা পণ্য ও তালিকা বদলানোর আগ পর্যন্ত ফিরিয়ে নিতে পারবেন।',
+  'Undo these additions': 'যোগ করা পণ্য ফিরিয়ে নিন',
+  '{count} items · {lists} lists selected':
+      '{count}টি পণ্য · {lists}টি তালিকা বাছা হয়েছে',
+  'Add {count} items to Today': 'আজকের তালিকায় {count}টি পণ্য যোগ করুন',
+  'Back to list selection': 'তালিকা বাছাইয়ে ফিরুন',
+  'View Today': 'আজকের তালিকা দেখুন',
+  'View shopping date': 'কেনাকাটার দিনটি দেখুন',
+  'Choose a shopping record from another date.':
+      'অন্য দিনের কেনাকাটার রেকর্ড বাছুন।',
+  'Today’s date or lists changed. Review the updated destinations before adding.':
+      'আজকের তারিখ বা তালিকা বদলেছে। যোগ করার আগে কোথায় যোগ হবে তা আবার দেখে নিন।',
+  'Could not load Today. Your choices are kept. Please try again.':
+      'আজকের তালিকা খোলা যায়নি। আপনার বাছাই রাখা আছে। আবার চেষ্টা করুন।',
+  'Could not add these items. Nothing was added. Your choices are kept; try again or choose fewer items.':
+      'পণ্যগুলো যোগ করা যায়নি। কিছুই যোগ হয়নি। আপনার বাছাই রাখা আছে; আবার চেষ্টা করুন অথবা কম পণ্য বাছুন।',
+  'Could not undo these additions. The copied items or lists may have changed, or saving failed. Your latest data is kept.':
+      'যোগ করা পণ্য ফিরিয়ে নেওয়া যায়নি। অনুলিপি করা পণ্য বা তালিকা বদলে যেতে পারে, অথবা সংরক্ষণে সমস্যা হয়েছে। আপনার সর্বশেষ তথ্য রাখা আছে।',
   'Create dates and lists': 'দিন ও তালিকা তৈরি করুন',
   'Use New Date in History to plan a shopping day.':
       'কেনাকাটার দিন ঠিক করতে ইতিহাসে নতুন তারিখ বাছুন।',

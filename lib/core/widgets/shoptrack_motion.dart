@@ -114,6 +114,8 @@ Future<T?> showShopBottomSheet<T>({
   bool? showDragHandle,
   Color? backgroundColor,
   bool? requestFocus,
+  bool isDismissible = true,
+  bool enableDrag = true,
 }) => showModalBottomSheet<T>(
   context: context,
   builder: builder,
@@ -122,4 +124,6 @@ Future<T?> showShopBottomSheet<T>({
   backgroundColor: backgroundColor,
   sheetAnimationStyle: ShopTrackMotion.sheetStyle(context),
   requestFocus: requestFocus,
+  isDismissible: isDismissible,
+  enableDrag: enableDrag,
 );

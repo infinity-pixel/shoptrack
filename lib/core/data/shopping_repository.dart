@@ -34,6 +34,72 @@ class LocalShoppingRepository implements ShoppingRepository {
   String get accountScope => _store?.scope ?? 'legacy';
   int get conflictCount => _store?.conflicts.length ?? 0;
 
+  /// Copy and guarded Undo are transformations of the latest date, not writes
+  /// of a possibly stale preview. Failed writes leave both data and queue intact.
+  Future<ShoppingSession> applySessionAction(
+    DateTime date,
+    ShoppingSession Function(ShoppingSession current) change,
+  ) async {
+    _checkAccount();
+    ShoppingSession apply(ShoppingSession? current) {
+      _checkAccount();
+      return change(
+        current ??
+            ShoppingSession(
+              id: const Uuid().v4(),
+              date: DateTime(date.year, date.month, date.day),
+              items: const [],
+            ),
+      );
+    }
+
+    if (_store != null) {
+      final result = await _store.mutateSession(date, apply);
+      _baselines[sessionDay(date)] = copyJson(result.toJson());
+      return result;
+    }
+    // Legacy callers still get strict decoding and a latest-value read directly
+    // before the synchronous transformation/cache write, with no silent reset.
+    final prefs = await SharedPreferences.getInstance();
+    _checkAccount();
+    if (activeStore != null) throw StateError('The active account changed.');
+    final raw = prefs.getString(_sessionsKey);
+    final sessions = raw == null
+        ? <ShoppingSession>[]
+        : (jsonDecode(raw) as List)
+              .map((j) => ShoppingSession.fromJson(j as Json))
+              .toList();
+    final matches = sessions
+        .where((s) => sessionDay(s.date) == sessionDay(date))
+        .toList();
+    if (matches.length > 1) {
+      throw StateError('Conflicting shopping dates need review.');
+    }
+    final current = matches.isEmpty ? null : matches.single;
+    final result = apply(current);
+    if (sessionDay(result.date) != sessionDay(date)) {
+      throw StateError('The date changed.');
+    }
+    final bytes = utf8.encode(
+      jsonEncode({'base': current?.toJson(), 'value': result.toJson()}),
+    );
+    if (bytes.length > 700 * 1024) {
+      throw StateError('This shopping date is too large.');
+    }
+    final updated = [
+      for (final s in sessions)
+        if (s != current) s,
+      result,
+    ];
+    if (!await prefs.setString(
+      _sessionsKey,
+      jsonEncode(updated.map((s) => s.toJson()).toList()),
+    )) {
+      throw StateError('Shopping data could not be saved on this device');
+    }
+    return result;
+  }
+
   Future<void> saveSessions(List<ShoppingSession> sessions) async {
     _checkAccount();
     if (_store == null) {

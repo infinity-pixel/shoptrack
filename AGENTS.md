@@ -75,6 +75,15 @@ that adds friction needs a clear user benefit.
   export the current list, chosen lists, all lists, or a long-press selection;
   output includes pending/purchased states, quantities, notes, prices, and
   scoped totals. Native destination support still depends on installed apps.
+- History date menus offer `Add to Today` for other nonempty dates. Users select
+  one or more lists, optionally retain prices or copy only unpurchased items,
+  and review matching named-list destinations before appending. Copies have new
+  item identities and start unchecked; source records and existing items remain
+  unchanged. The flow is localized in all four interface languages. Copy and
+  guarded Undo transform the latest date inside the serialized store write,
+  preserve account ownership, and use the existing sync queue and schema.
+  Undo refuses edited/moved/deleted copied items or changed created lists;
+  unrelated additions remain. Midnight or changed destinations require review.
 - Lists exposes the single optional
   `Share Your List` action through its split FAB. The action animates above the
   FAB and closes on an outside tap, Back, or selection. The follow-up sheet uses

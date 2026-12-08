@@ -2,6 +2,65 @@ import 'shoptrack_chinese_currency_names.dart';
 
 /// Simplified Chinese interface copy. Never translate user-authored names.
 const shopChineseTranslations = <String, String>{
+  'One item added to Today.': '已将1件商品添加到今日清单。',
+  'Add one item to Today': '将1件商品添加到今日',
+  'Selected: {items} · {lists}': '已选择：{items} · {lists}',
+  '{count} item': '{count}件商品',
+  '{count} items': '{count}件商品',
+  '{count} list': '{count}个清单',
+  '{count} lists': '{count}个清单',
+  'Add to Today': '添加到今日清单',
+  'Review additions': '确认添加内容',
+  'Additions undone': '已撤销添加',
+  'Items added to Today': '已添加到今日清单',
+  'Choose the lists you want to shop again.': '选择要再次购买的商品清单。',
+  'Select all lists': '选择全部清单',
+  'Copy settings': '复制选项',
+  'Keep previous prices': '保留原有价格',
+  'Off: leave prices empty for your new trip.': '关闭后，新一轮购物的价格将留空。',
+  'Unpurchased items only': '仅复制待购买商品',
+  'Off: include purchased and pending items.': '关闭后，将同时复制已购买和待购买商品。',
+  'Every copied item starts unchecked.': '所有复制的商品都会设为待购买。',
+  'Select a list with eligible items to continue.': '请选择包含可复制商品的清单以继续。',
+  'Destination: Today · {date}': '添加至：今日 · {date}',
+  'Existing items in Today: {count}. They will stay as they are.':
+      '今日清单中已有{count}件商品，它们将保持不变。',
+  'Append to today’s My List.': '追加到今日的“我的清单”末尾。',
+  'A list with this name already exists today.': '今日已有同名清单。',
+  'Destination list': '目标清单',
+  'Add to existing: {list}': '添加到已有清单：{list}',
+  'Create a separate copy': '创建独立副本',
+  'Create list: {list}': '新建清单：{list}',
+  'Preview items': '预览商品',
+  'Already listed today: {names}': '今日清单中已有：{names}',
+  'Copies stay separate. Existing quantities and prices will not change.':
+      '副本将作为独立商品添加，已有商品的数量和价格不会改变。',
+  'Previous prices will be included.': '将保留原有价格。',
+  'Copied prices will be empty.': '复制商品的价格将留空。',
+  'The original shopping record stays unchanged.': '原有购物记录保持不变。',
+  'Only the copied additions were removed.': '仅移除了此次复制添加的内容。',
+  '{count} items added to Today.': '已将{count}件商品添加到今日清单。',
+  'Items now in this shopping date: {count}': '该购物日期现在共有{count}件商品',
+  'Your original items and historical record are unchanged.': '原有商品和历史记录均未改变。',
+  'Saved on this device. Cloud upload follows your normal sync status.':
+      '已保存到此设备。云端上传进度请查看云同步状态。',
+  'Undo is available while the copied items and lists have not changed.':
+      '复制的商品和清单尚未更改时，可以撤销。',
+  'Undo these additions': '撤销此次添加',
+  '{count} items · {lists} lists selected': '已选择{count}件商品 · {lists}个清单',
+  'Add {count} items to Today': '将{count}件商品添加到今日',
+  'Back to list selection': '返回选择清单',
+  'View Today': '查看今日清单',
+  'View shopping date': '查看购物日期',
+  'Choose a shopping record from another date.': '请选择其他日期的购物记录。',
+  'Today’s date or lists changed. Review the updated destinations before adding.':
+      '今日日期或清单已更改，请确认更新后的目标清单再添加。',
+  'Could not load Today. Your choices are kept. Please try again.':
+      '无法加载今日清单。已保留您的选择，请重试。',
+  'Could not add these items. Nothing was added. Your choices are kept; try again or choose fewer items.':
+      '无法添加商品，未添加任何内容。已保留您的选择；请重试或减少商品数量。',
+  'Could not undo these additions. The copied items or lists may have changed, or saving failed. Your latest data is kept.':
+      '无法撤销此次添加。复制的商品或清单可能已更改，或保存失败。已保留您的最新数据。',
   'Create dates and lists': '创建购物日期与清单',
   'Use New Date in History to plan a shopping day.': '在历史记录中点击“新建日期”，安排购物日。',
   'On Lists, use the add-list control to create a separate named list.':

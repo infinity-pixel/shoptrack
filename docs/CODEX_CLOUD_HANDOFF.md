@@ -1,6 +1,19 @@
 # ShopTrack — Codex Cloud and Local Development Handover
 
-Last reviewed against the local checkout: **30 September 2026**.
+Last reviewed against the local checkout: **25 October 2026**.
+
+The approved History `Add to Today` flow is implemented after Sprint 19.5.5,
+without assigning a new sprint number or changing storage schemas. It offers
+multi-list selection, optional previous prices, an unpurchased-only filter,
+explicit same-name list destinations, item preview, local-save acknowledgement,
+View Today, and guarded batch Undo. All interface copy supports English, Bangla,
+Arabic RTL and Simplified Chinese. Sources and existing Today items are preserved.
+See `docs/history_add_to_today.md` for behavior, data safeguards and acceptance.
+Verification: analysis clean; 431 tests passed, 17 optional previews skipped;
+separate real-font multilingual previews passed and were visually inspected.
+The debug APK was subsequently built successfully on 26 October 2026 at
+`build/app/outputs/flutter-apk/app-debug.apk`, at the user's request. No
+production-cloud change was made for this addition.
 
 Sprint 19.5.5 keeps the three-letter currency code visible
 in the item editor by tightening its padding and avoiding text compression.

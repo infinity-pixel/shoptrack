@@ -9,6 +9,7 @@ import '../../../../core/theme/theme_presets.dart';
 import '../../../../core/utils/session_date_manager.dart';
 import '../../../../core/widgets/scroll_aware_fab.dart';
 import '../../../../core/widgets/shopping_list_share_sheet.dart';
+import '../../../../core/widgets/add_to_today_sheet.dart';
 import '../../../../core/widgets/shoptrack_modal.dart';
 import '../../../../models/app_settings.dart';
 import '../../../../models/shopping_session.dart';
@@ -304,6 +305,9 @@ class _HistoryPageState extends State<HistoryPage>
           NumberFormatPreference.automatic,
       onTap: () => _openSession(session.date),
       onShare: () => showShoppingListShareSheet(context, session),
+      onAddToToday: session.isToday || session.items.isEmpty
+          ? null
+          : () => _addToToday(session),
       onEdit: () => _editSessionDate(session),
       onDelete: () => _deleteSession(session),
     );
@@ -318,6 +322,19 @@ class _HistoryPageState extends State<HistoryPage>
       groups.putIfAbsent(key, () => []).add(session);
     }
     return groups;
+  }
+
+  Future<void> _addToToday(ShoppingSession source) async {
+    final date = await showAddToTodaySheet(
+      context,
+      source,
+      numberFormat:
+          widget.settingsService?.settings.numberFormat ??
+          NumberFormatPreference.automatic,
+    );
+    if (!mounted) return;
+    await _loadSessions();
+    if (mounted && date != null) await _openSession(date);
   }
 
   Future<void> _openSession(DateTime date) async {
