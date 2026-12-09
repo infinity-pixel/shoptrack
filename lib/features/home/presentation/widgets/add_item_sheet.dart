@@ -14,6 +14,7 @@ import '../../../../core/utils/pricing_calculator.dart';
 import '../../../../core/widgets/currency_picker_dialog.dart';
 import '../../../../models/frequent_item_suggestion.dart';
 import '../../../../models/shopping_item.dart';
+import '../../../../services/frequent_items_service.dart';
 
 class _UnitPickerChoice {
   final ShoppingUnit? unit;
@@ -71,7 +72,7 @@ class _AddItemSheetState extends State<AddItemSheet> {
   bool _openUnitMenuOnFocus = false;
   String? _inputLanguage;
   final ShopTrackEntranceFocus _entranceFocus = ShopTrackEntranceFocus();
-  late List<FrequentItemSuggestion> _visibleSuggestions;
+  late final List<FrequentItemSuggestion> _suggestions;
 
   bool get _isEditing => widget.initialItem != null;
 
@@ -117,7 +118,7 @@ class _AddItemSheetState extends State<AddItemSheet> {
     super.initState();
 
     final item = widget.initialItem;
-    _visibleSuggestions = List<FrequentItemSuggestion>.from(
+    _suggestions = List<FrequentItemSuggestion>.from(
       widget.frequentSuggestions,
     );
     _nameController = TextEditingController(text: item?.name);
@@ -422,7 +423,7 @@ class _AddItemSheetState extends State<AddItemSheet> {
       ],
     );
     if (action != 'remove' || !mounted) return;
-    setState(() => _visibleSuggestions.remove(suggestion));
+    setState(() => _suggestions.remove(suggestion));
     widget.onRemoveFrequentSuggestion?.call(suggestion);
   }
 
@@ -525,9 +526,29 @@ class _AddItemSheetState extends State<AddItemSheet> {
     }
   }
 
+  Iterable<FrequentItemSuggestion> _matchingSuggestions(String query) {
+    if (query.isEmpty) return _suggestions;
+
+    final prefixes = <FrequentItemSuggestion>[];
+    final otherMatches = <FrequentItemSuggestion>[];
+    for (final suggestion in _suggestions) {
+      final name = suggestion.name.trim().toLowerCase();
+      if (name.startsWith(query)) {
+        prefixes.add(suggestion);
+      } else if (name.contains(query)) {
+        otherMatches.add(suggestion);
+      }
+    }
+    return prefixes.followedBy(otherMatches);
+  }
+
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
+    final suggestionQuery = _nameController.text.trim().toLowerCase();
+    final visibleSuggestions = _matchingSuggestions(
+      suggestionQuery,
+    ).take(FrequentItemsService.defaultSuggestionLimit);
     final bool showBasisSelector =
         _pricingMode == PricingMode.unit &&
         _selectedUnit != null &&
@@ -589,11 +610,9 @@ class _AddItemSheetState extends State<AddItemSheet> {
                       : colors.surfaceContainerLow,
                 ),
                 onChanged: (value) {
-                  if (_errorText != null && value.trim().isNotEmpty) {
-                    setState(() {
-                      _errorText = null;
-                    });
-                  }
+                  setState(() {
+                    if (value.trim().isNotEmpty) _errorText = null;
+                  });
                 },
                 onSubmitted: (_) => _quantityFocusNode.requestFocus(),
               ),
@@ -672,7 +691,7 @@ class _AddItemSheetState extends State<AddItemSheet> {
                   ),
                 ],
               ),
-              if (!_isEditing && _visibleSuggestions.isNotEmpty) ...[
+              if (!_isEditing && visibleSuggestions.isNotEmpty) ...[
                 const SizedBox(height: 12),
                 ShopText(
                   'Often Bought',
@@ -684,9 +703,10 @@ class _AddItemSheetState extends State<AddItemSheet> {
                 ),
                 const SizedBox(height: 8),
                 SingleChildScrollView(
+                  key: ValueKey(suggestionQuery),
                   scrollDirection: Axis.horizontal,
                   child: Row(
-                    children: _visibleSuggestions.map((suggestion) {
+                    children: visibleSuggestions.map((suggestion) {
                       return GestureDetector(
                         onLongPressStart: (details) =>
                             _showSuggestionMenu(suggestion, details),

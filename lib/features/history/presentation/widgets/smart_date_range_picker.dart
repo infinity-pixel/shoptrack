@@ -24,35 +24,33 @@ class SmartDateRangePicker extends StatefulWidget {
 }
 
 class _SmartDateRangePickerState extends State<SmartDateRangePicker> {
-  late DateTime _start, _end, _month;
-  bool _editingEnd = false, _valid = true, _hasSelection = true;
+  DateTime? _start, _end;
+  late DateTime _month;
+  bool _editingEnd = false, _valid = true;
+  int _fieldsRevision = 0;
   @override
   void initState() {
     super.initState();
-    _start = widget.initialRange?.start ?? DateUtils.dateOnly(DateTime.now());
-    _end = widget.initialRange?.end ?? _start;
-    _month = _start;
+    _start = widget.initialRange?.start;
+    _end = widget.initialRange?.end;
+    _month = _start ?? DateUtils.dateOnly(DateTime.now());
   }
 
   void _select(DateTime? date, {bool calendar = false}) {
     setState(() {
       _valid = date != null;
       if (date == null) return;
-      if (!_hasSelection) {
-        _start = date;
-        _end = date;
-      }
       if (_editingEnd) {
         _end = date;
       } else {
         _start = date;
+        if (calendar) {
+          if (_end?.isBefore(date) ?? false) _end = null;
+          _editingEnd = true;
+        }
       }
-      _hasSelection = true;
       _month = date;
-      if (calendar && !_editingEnd) {
-        if (_end.isBefore(_start)) _end = _start;
-        _editingEnd = true;
-      }
+      if (calendar) _fieldsRevision++;
     });
     if (calendar) FocusScope.of(context).unfocus();
   }
@@ -61,12 +59,12 @@ class _SmartDateRangePickerState extends State<SmartDateRangePicker> {
     final today = DateUtils.dateOnly(DateTime.now());
     FocusScope.of(context).unfocus();
     setState(() {
-      _start = today;
-      _end = today;
+      _start = null;
+      _end = null;
       _month = today;
       _editingEnd = false;
       _valid = true;
-      _hasSelection = false;
+      _fieldsRevision++;
     });
   }
 
@@ -100,7 +98,7 @@ class _SmartDateRangePickerState extends State<SmartDateRangePicker> {
       _end = end;
       _month = start;
       _valid = true;
-      _hasSelection = true;
+      _fieldsRevision++;
     });
   }
 
@@ -114,11 +112,16 @@ class _SmartDateRangePickerState extends State<SmartDateRangePicker> {
         Theme.of(context).extension<ShopTrackThemeTokens>()?.calendarAccent ??
         colors.secondary;
     final media = MediaQuery.of(context);
+    final start = _start;
+    final end = _end;
     final error = !_valid
         ? 'Enter a valid day, month and year.'
-        : _end.isBefore(_start)
+        : start != null && end != null && end.isBefore(start)
         ? 'End date must be on or after start date.'
         : null;
+    final canApply =
+        error == null &&
+        (start == null ? widget.initialRange != null : end != null);
     return Padding(
       padding: EdgeInsets.only(bottom: media.viewInsets.bottom),
       child: SafeArea(
@@ -172,12 +175,15 @@ class _SmartDateRangePickerState extends State<SmartDateRangePicker> {
                             for (final end in [false, true])
                               Expanded(
                                 child: TextButton(
-                                  onPressed: () => setState(() {
-                                    _editingEnd = end;
-                                    _valid = true;
-                                    final date = end ? _end : _start;
-                                    _month = date;
-                                  }),
+                                  onPressed: end && start == null
+                                      ? null
+                                      : () => setState(() {
+                                          if (_editingEnd == end) return;
+                                          _editingEnd = end;
+                                          _valid = true;
+                                          _month =
+                                              (end ? _end : _start) ?? _month;
+                                        }),
                                   style: TextButton.styleFrom(
                                     foregroundColor: _editingEnd == end
                                         ? colors.onSecondary
@@ -202,10 +208,8 @@ class _SmartDateRangePickerState extends State<SmartDateRangePicker> {
                         ),
                         const SizedBox(height: 14),
                         DatePartsField(
-                          key: ValueKey(_editingEnd),
-                          date: _hasSelection
-                              ? (_editingEnd ? _end : _start)
-                              : null,
+                          key: ValueKey((_editingEnd, _fieldsRevision)),
+                          date: _editingEnd ? end : start,
                           onChanged: _select,
                         ),
                         if (error != null)
@@ -328,12 +332,14 @@ class _SmartDateRangePickerState extends State<SmartDateRangePicker> {
                               ),
                               Flexible(
                                 child: Text(
-                                  _hasSelection
-                                      ? '${shopDate(context, _start)} — ${shopDate(context, _end)}'
-                                      : shopTr(
+                                  start == null
+                                      ? shopTr(
                                           context,
                                           'No Date Range Selected',
-                                        ),
+                                        )
+                                      : end == null
+                                      ? shopDate(context, start)
+                                      : '${shopDate(context, start)} — ${shopDate(context, end)}',
                                   style: TextStyle(color: colors.onSurface),
                                   textAlign: TextAlign.center,
                                 ),
@@ -371,15 +377,12 @@ class _SmartDateRangePickerState extends State<SmartDateRangePicker> {
                             foregroundColor: colors.onSecondary,
                             padding: const EdgeInsets.symmetric(vertical: 10),
                           ),
-                          onPressed: error == null
+                          onPressed: canApply
                               ? () => Navigator.pop(
                                   context,
                                   DateRangeSelection(
-                                    _hasSelection
-                                        ? DateTimeRange(
-                                            start: _start,
-                                            end: _end,
-                                          )
+                                    start != null && end != null
+                                        ? DateTimeRange(start: start, end: end)
                                         : null,
                                   ),
                                 )
@@ -403,6 +406,8 @@ class _SmartDateRangePickerState extends State<SmartDateRangePicker> {
     final firstDay = calendar.monthStart(_month);
     final offset = firstDay.weekday % 7;
     final days = calendar.daysInMonth(_month);
+    final start = _start;
+    final end = _end;
     return Column(
       children: [
         Row(
@@ -440,11 +445,14 @@ class _SmartDateRangePickerState extends State<SmartDateRangePicker> {
             );
             final disabled = !calendar.isSelectable(date);
             final endpoint =
-                _hasSelection &&
-                (DateUtils.isSameDay(date, _start) ||
-                    DateUtils.isSameDay(date, _end));
+                DateUtils.isSameDay(date, start) ||
+                DateUtils.isSameDay(date, end);
             final inside =
-                _hasSelection && !date.isBefore(_start) && !date.isAfter(_end);
+                start != null &&
+                end != null &&
+                !DateUtils.isSameDay(start, end) &&
+                !date.isBefore(start) &&
+                !date.isAfter(end);
             return Semantics(
               label: shopDate(context, date, 'yMMMMd'),
               enabled: !disabled,
@@ -453,7 +461,7 @@ class _SmartDateRangePickerState extends State<SmartDateRangePicker> {
               child: Stack(
                 fit: StackFit.expand,
                 children: [
-                  if (inside && !DateUtils.isSameDay(_start, _end))
+                  if (inside)
                     Positioned.fill(
                       top: 2,
                       bottom: 2,

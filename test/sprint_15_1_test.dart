@@ -176,6 +176,55 @@ void main() {
       expect(find.text('Kilogram (kg)'), findsOneWidget);
     });
 
+    testWidgets('Often Bought searches beyond the initial suggestions', (
+      tester,
+    ) async {
+      final names = [
+        for (var index = 1; index <= 7; index++) 'Item $index',
+        'Cherry Tomatoes',
+        'Tomatoes',
+        'টমেটো',
+      ];
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: AddItemSheet(
+              nextPosition: 0,
+              frequentSuggestions: [
+                for (final name in names)
+                  FrequentItemSuggestion(
+                    name: name,
+                    occurrenceCount: 1,
+                    lastSeen: DateTime(2026, 9, 16),
+                    latestItem: ShoppingItem(id: name, name: name),
+                  ),
+              ],
+            ),
+          ),
+        ),
+      );
+
+      final nameField = find.byType(TextField).first;
+      List<String> suggestions() => tester
+          .widgetList<ActionChip>(find.byType(ActionChip))
+          .map((chip) => (chip.label as Text).data!)
+          .toList();
+
+      expect(suggestions(), names.take(8));
+      await tester.enterText(nameField, 'tOM');
+      await tester.pumpAndSettle();
+      expect(suggestions(), ['Tomatoes', 'Cherry Tomatoes']);
+      await tester.enterText(nameField, 'টমে');
+      await tester.pumpAndSettle();
+      expect(suggestions(), ['টমেটো']);
+      await tester.enterText(nameField, 'unseen');
+      await tester.pumpAndSettle();
+      expect(suggestions(), isEmpty);
+      await tester.enterText(nameField, '');
+      await tester.pumpAndSettle();
+      expect(suggestions(), names.take(8));
+    });
+
     testWidgets('Often Bought selection fills details and dismisses keyboard', (
       WidgetTester tester,
     ) async {

@@ -1,9 +1,18 @@
 # ShopTrack — Codex Cloud and Local Development Handover
 
-Last reviewed against the local checkout: **25 October 2026**.
+Last reviewed against the local checkout: **9 December 2026**.
 
-The approved History `Add to Today` flow is implemented after Sprint 19.5.5,
-without assigning a new sprint number or changing storage schemas. It offers
+Sprint 19.5.7 makes a new History date range open on the current month with
+blank endpoints. Applying a new range requires a start and an end. Previously
+applied ranges reopen with their dates, and Clear can remove an active filter.
+In Add Item, Often Bought responds to the item name as it is typed. It matches
+against eligible shopping history, puts name prefixes first, and shows up to
+eight results. An empty name restores the usual frequency and recency ranking.
+Static analysis was clean and the full suite passed 433 tests (17 optional
+previews skipped). The separate real-font Chinese range preview was inspected.
+
+Sprint 19.5.6 adds the approved History `Add to Today` flow without changing
+storage schemas. It offers
 multi-list selection, optional previous prices, an unpurchased-only filter,
 explicit same-name list destinations, item preview, local-save acknowledgement,
 View Today, and guarded batch Undo. All interface copy supports English, Bangla,
@@ -164,7 +173,7 @@ discarding unknown changes.
 At the time of this handover:
 
 - Local branch: `master`.
-- Current local milestone: **Sprint 19.5.5 — currency-field, count wording, and FAB refinements**.
+- Current local milestone: **Sprint 19.5.7 — date range selection and Often Bought suggestions**.
 - Check `git log` for the latest commit and `git status` for any uncommitted work.
 
 Sprint 19 foundation work includes:

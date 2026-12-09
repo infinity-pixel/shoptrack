@@ -4,6 +4,7 @@ import '../models/shopping_item.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class FrequentItemsService {
+  static const defaultSuggestionLimit = 8;
   static const String _dismissedSuggestionsKey =
       'dismissed_frequent_item_suggestions';
   final ShoppingRepository _repository;
@@ -16,9 +17,10 @@ class FrequentItemsService {
   /// Ranks item names by how often they appear, newest details first.
   ///
   /// [excludeNames] skips names already on the current list (case-insensitive).
+  /// A null [limit] returns the full ranking for local type-ahead.
   Future<List<FrequentItemSuggestion>> getSuggestions({
     Iterable<String> excludeNames = const [],
-    int limit = 8,
+    int? limit = defaultSuggestionLimit,
   }) async {
     final sessions = await _repository.getAllSessions(includeEmpty: true);
     final dismissed = await _loadDismissedNames();
@@ -68,7 +70,7 @@ class FrequentItemsService {
       return b.lastSeen.compareTo(a.lastSeen);
     });
 
-    if (suggestions.length <= limit) return suggestions;
+    if (limit == null || suggestions.length <= limit) return suggestions;
     return suggestions.sublist(0, limit);
   }
 

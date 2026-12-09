@@ -640,6 +640,7 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
   Future<void> _refreshFrequentSuggestions() async {
     final suggestions = await _frequentItemsService.getSuggestions(
       excludeNames: _activeItems.map((item) => item.name),
+      limit: null,
     );
     if (mounted) {
       setState(() {

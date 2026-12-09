@@ -10,6 +10,55 @@ import 'package:shoptrack/models/shopping_item.dart';
 import 'package:shoptrack/models/shopping_session.dart';
 
 void main() {
+  testWidgets('A new range requires an explicit start and end', (tester) async {
+    DateRangeSelection? selected;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: Builder(
+            builder: (context) => TextButton(
+              onPressed: () async {
+                selected = await showModalBottomSheet<DateRangeSelection>(
+                  context: context,
+                  isScrollControlled: true,
+                  builder: (_) => const SmartDateRangePicker(),
+                );
+              },
+              child: const Text('Open'),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('Open'));
+    await tester.pumpAndSettle();
+    final apply = find.widgetWithText(FilledButton, 'Apply Range');
+    expect(find.text('No Date Range Selected'), findsOneWidget);
+    expect(tester.widget<FilledButton>(apply).onPressed, isNull);
+    expect(
+      tester
+          .widgetList<TextField>(find.byType(TextField))
+          .map((field) => field.controller!.text),
+      everyElement(isEmpty),
+    );
+
+    await tester.tap(find.text('10'));
+    await tester.pumpAndSettle();
+    expect(tester.widget<FilledButton>(apply).onPressed, isNull);
+    expect(
+      tester.widget<TextField>(find.byType(TextField).first).controller!.text,
+      isEmpty,
+    );
+
+    // Choosing the same day twice explicitly is a valid one-day filter.
+    await tester.tap(find.text('10'));
+    await tester.pumpAndSettle();
+    await tester.tap(apply);
+    await tester.pumpAndSettle();
+    expect(selected?.range?.start.day, 10);
+    expect(selected?.range?.end, selected?.range?.start);
+  });
+
   testWidgets(
     'Range calendar selects endpoints and Clear differs from cancellation',
     (tester) async {
